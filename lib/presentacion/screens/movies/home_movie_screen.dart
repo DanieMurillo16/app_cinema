@@ -1,5 +1,6 @@
-import 'package:app_cinema/config/const/environment.dart';
+import 'package:app_cinema/presentacion/providers/movies/movies_providers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 
 class HomeMovieScreen extends StatelessWidget {
@@ -10,7 +11,37 @@ class HomeMovieScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text('Home'),),
-      body: Center(child: Text(Environment.llave),),
+      body: _HomeView(),
     );
+  }
+}
+
+class _HomeView extends ConsumerStatefulWidget {
+  const _HomeView();
+
+  @override
+  _HomeViewState createState() => _HomeViewState();
+}
+
+class _HomeViewState extends ConsumerState<_HomeView> {
+
+  @override
+  void initState() {
+    super.initState();
+    ref.read(nomwPlayingMoviesProvider.notifier).loandNextPage();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final nowPlayingMovies=ref.watch(nomwPlayingMoviesProvider);
+    return ListView.builder(
+      itemCount: nowPlayingMovies.length,
+      itemBuilder: (context, index) {
+        final movies= nowPlayingMovies[index];
+        return ListTile(
+          title: Text(movies.title),
+        );
+      
+    },);
   }
 }
