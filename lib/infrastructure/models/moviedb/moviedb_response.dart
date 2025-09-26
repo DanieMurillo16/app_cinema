@@ -1,14 +1,14 @@
-import 'package:app_cinema/infrastructure/models/movie_moviedb.dart';
+import 'package:app_cinema/infrastructure/models/moviedb/movie_moviedb.dart';
 
 class MovideDbResponse {
-  final Dates dates;
+  final Dates? dates;
   final int page;
   final List<MovieMovieDB> results;
   final int totalPages;
   final int totalResults;
 
   MovideDbResponse({
-    required this.dates,
+     this.dates,
     required this.page,
     required this.results,
     required this.totalPages,
@@ -17,7 +17,7 @@ class MovideDbResponse {
 
   factory MovideDbResponse.fromJson(Map<String, dynamic> json) =>
       MovideDbResponse(
-        dates: Dates.fromJson(json["dates"]),
+        dates: json["dates"] !=null? Dates.fromJson(json["dates"]): null,
         page: json["page"],
         results: List<MovieMovieDB>.from(
           json["results"].map((x) => MovieMovieDB.fromJson(x)),
@@ -27,7 +27,7 @@ class MovideDbResponse {
       );
 
   Map<String, dynamic> toJson() => {
-    "dates": dates.toJson(),
+    "dates": dates?.toJson(),
     "page": page,
     "results": List<dynamic>.from(results.map((x) => x.toJson())),
     "total_pages": totalPages,
