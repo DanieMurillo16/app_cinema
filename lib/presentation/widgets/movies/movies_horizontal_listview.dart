@@ -62,7 +62,7 @@ class _MoviesHorizontalListviewState extends State<MoviesHorizontalListview> {
                 return FadeInRight(
                   child: GestureDetector(
                     onTap: () =>
-                        context.push('/movie/${widget.movies[index].id}'),
+                        context.push('/home/0/movie/${widget.movies[index].id}'),
                     child: _Slide(movie: widget.movies[index]),
                   ),
                 );
