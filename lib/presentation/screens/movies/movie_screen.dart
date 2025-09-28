@@ -136,8 +136,11 @@ class CustomActorList extends StatelessWidget {
               ClipRRect(
                 borderRadius: BorderRadius.circular(20),
                 child: actors.profilePath == 'si'
-                    ? Image.asset('assets/images/nofound.jpg',fit: BoxFit.cover,)
-                    : Image.network(actors.profilePath!, fit: BoxFit.cover)
+                    ? Image.asset(
+                        'assets/images/nofound.jpg',
+                        fit: BoxFit.cover,
+                      )
+                    : Image.network(actors.profilePath!, fit: BoxFit.cover),
               ),
               Text(actors.name, maxLines: 2),
               Text(
@@ -167,6 +170,9 @@ class _CustomSliverAppBar extends StatelessWidget {
     return SliverAppBar(
       backgroundColor: Colors.black,
       floating: true,
+      actions: [
+        IconButton(onPressed: () {}, icon: Icon(Icons.favorite, size: 30)),
+      ],
       foregroundColor: Colors.white,
       expandedHeight: size.height * 0.6,
       flexibleSpace: FlexibleSpaceBar(
@@ -175,28 +181,23 @@ class _CustomSliverAppBar extends StatelessWidget {
             SizedBox.expand(
               child: Image.network(movie.posterPath, fit: BoxFit.cover),
             ),
-            SizedBox.expand(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    stops: [0.7, 1.0],
-                    colors: [Colors.transparent, Colors.black87],
-                  ),
-                ),
-              ),
+            CustomGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              stops: [0.7, 1.0],
+              colors: [Colors.transparent, Colors.black87],
             ),
-            SizedBox.expand(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    stops: [0.0, 0.3],
-                    colors: [Colors.black87, Colors.transparent],
-                  ),
-                ),
-              ),
+            CustomGradient(
+              begin: Alignment.topLeft,
+              stops: [0.0, 0.3],
+              colors: [Colors.black87, Colors.transparent],
+            ),
+            //Sombras del icono favorito
+            CustomGradient(
+              begin: Alignment.topRight,
+              end: Alignment.bottomLeft,
+              stops: [0.0, 0.4],
+              colors: [Colors.black87, Colors.transparent],
             ),
           ],
         ),
@@ -204,6 +205,35 @@ class _CustomSliverAppBar extends StatelessWidget {
           movie.title,
           textAlign: TextAlign.start,
           style: TextStyle(color: Colors.white),
+        ),
+      ),
+    );
+  }
+}
+
+class CustomGradient extends StatelessWidget {
+  final AlignmentGeometry begin, end;
+  final List<double> stops;
+  final List<Color> colors;
+  const CustomGradient({
+    super.key,
+    this.begin = Alignment.centerLeft,
+    this.end = Alignment.centerRight,
+    required this.stops,
+    required this.colors,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox.expand(
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: begin,
+            end: end,
+            stops: stops,
+            colors: colors,
+          ),
         ),
       ),
     );
