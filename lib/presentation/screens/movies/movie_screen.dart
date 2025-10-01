@@ -2,6 +2,8 @@ import 'package:app_cinema/config/domain/entities/actor.dart';
 import 'package:app_cinema/config/domain/entities/movie.dart';
 import 'package:app_cinema/presentation/providers/actors/actor_by_movie_provider.dart';
 import 'package:app_cinema/presentation/providers/movies/movie_info_provider.dart';
+import 'package:app_cinema/presentation/providers/storage/favorite_movies_providers.dart';
+import 'package:app_cinema/presentation/providers/storage/is_favorite_movie_provider.dart';
 import 'package:app_cinema/presentation/widgets/shared/full_screen_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -160,18 +162,29 @@ class CustomActorList extends StatelessWidget {
   }
 }
 
-class _CustomSliverAppBar extends StatelessWidget {
+class _CustomSliverAppBar extends ConsumerWidget {
   final Movie movie;
   const _CustomSliverAppBar(this.movie);
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, ref) {
     final size = MediaQuery.of(context).size;
+    final isFavorite = ref.watch(favoriteMoviesProvider).containsKey(movie.id);
+
     return SliverAppBar(
       backgroundColor: Colors.black,
       floating: true,
       actions: [
-        IconButton(onPressed: () {}, icon: Icon(Icons.favorite, size: 30)),
+        IconButton(
+          onPressed: () {
+            ref
+                .read(favoriteMoviesProvider.notifier)
+                .toggleFavoriteMovie(movie);
+          },
+          icon: isFavorite
+              ? Icon(Icons.favorite, color: Colors.red)
+              : Icon(Icons.favorite_border),
+        ),
       ],
       foregroundColor: Colors.white,
       expandedHeight: size.height * 0.6,
